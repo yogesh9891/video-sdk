@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "929486038501",
+    "project_id": "vedicmeetuser",
+    "storage_bucket": "vedicmeetuser.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:929486038501:android:a690f429f38fd3f6677b0c",
+        "android_client_info": {
+          "package_name": "com.vedicmeet.user"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "929486038501-4opkgk64bgfm5t3upcudnsmr8f8qtlqe.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.vedicmeet.user",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "929486038501-qkj1dk4erdbb4997hdi59fb00fu0b1f8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.vedicmeet.user",
+            "certificate_hash": "4a3e4f257101e52cd12c8cb91432f410010cc007"
+          }
+        },
+        {
+          "client_id": "929486038501-4dod28q0bjqr8pent02096mf7v436bam.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkMBHMrX83PKIxRXm1u66C9HBG8XVb2PU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "929486038501-4dod28q0bjqr8pent02096mf7v436bam.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "929486038501-6ord4q2uvfcefjl8i54e24se81vdoa2n.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.vedicmeet.user"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

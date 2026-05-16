@@ -1,0 +1,162 @@
+# iOS builds for device require Xcode 15.x (Xcode 16 removes Swift compatibility libs).
+# See ios/XCODE_BUILD.md for steps.
+#
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+# Transform this into a `node_require` generic function:
+def node_require(script)
+  # Resolve script with node to allow for hoisting
+  require Pod::Executable.execute_command('node', ['-p',
+    "require.resolve(
+      '#{script}',
+      {paths: [process.argv[1]]},
+    )", __dir__]).strip
+end
+
+# Use it to require both react-native's and this package's scripts:
+node_require('react-native/scripts/react_native_pods.rb')
+node_require('react-native-permissions/scripts/setup.rb')
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+# Set up permissions
+setup_permissions([
+  'Camera',
+  'Microphone',
+  'LocationWhenInUse',
+  'Notifications',
+  'PhotoLibrary',
+  'Contacts'
+])
+
+# Add this line to fix Swift pods integration
+use_modular_headers!
+
+ENV['NO_FLIPPER'] = "1"  # Add this line to disable Flipper
+
+# If you are using a `react-native-flipper` your iOS build will fail when `NO_FLIPPER=1` is set.
+# because `react-native-flipper` depends on (FlipperKit,...) that will be excluded
+#
+# To fix this you can also exclude `react-native-flipper` using a `react-native.config.js`
+# ```js
+# module.exports = {
+#   dependencies: {
+#     ...(process.env.NO_FLIPPER ? { 'react-native-flipper': { platforms: { ios: null } } } : {}),
+# ```
+flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'VedicMeet' do
+  config = use_native_modules!
+
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # Enables Flipper.
+    #
+    # Note that if you have use_frameworks! enabled, Flipper will not work and
+    # you should disable the next line.
+    :flipper_configuration => flipper_config,
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    # Enable the new architecture
+    :fabric_enabled => true,
+    :hermes_enabled => true
+  )
+
+  target 'vedicmeetUserTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  post_install do |installer|
+    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false
+    )
+
+    # Fix Swift compatibility linker errors (swiftCompatibility50/51/56, Concurrency, DynamicReplacements)
+    # when building for iOS device (arm64) with Swift-based pods (Firebase, LiveKit, Lottie, etc.)
+    swift_lib_paths = ['"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)"', '"$(SDKROOT)/usr/lib/swift"']
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['LIBRARY_SEARCH_PATHS'] ||= ['$(inherited)']
+        swift_lib_paths.each do |path|
+          config.build_settings['LIBRARY_SEARCH_PATHS'] << path unless config.build_settings['LIBRARY_SEARCH_PATHS'].include?(path)
+        end
+      end
+    end
+
+    # Ensure main app target links Swift compatibility libraries (VedicMeet.xcodeproj)
+    begin
+      project_path = File.join(__dir__, 'VedicMeet.xcodeproj')
+      if File.directory?(project_path)
+        require 'xcodeproj'
+        project = Xcodeproj::Project.open(project_path)
+        app_swift_paths = ['$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)', '$(SDKROOT)/usr/lib/swift']
+        project.native_targets.each do |target|
+          if target.name == 'VedicMeet'
+            target.build_configurations.each do |config|
+              config.build_settings['ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES'] = 'YES'
+              config.build_settings['LIBRARY_SEARCH_PATHS'] ||= ['$(inherited)']
+              app_swift_paths.each do |path|
+                config.build_settings['LIBRARY_SEARCH_PATHS'] << path unless config.build_settings['LIBRARY_SEARCH_PATHS'].include?(path)
+              end
+            end
+            break
+          end
+        end
+        project.save
+      end
+    rescue => e
+      Pod::UI.warn "Could not apply Swift compatibility fix to app target: #{e.message}"
+    end
+    
+    # Configure Agora to use only Lite SDK (RtcBasic) and exclude all extensions
+    installer.pods_project.targets.each do |target|
+      if target.name.start_with?('AgoraRtcEngine_iOS')
+        # Remove all extension subspecs, keep only RtcBasic
+        target.build_configurations.each do |config|
+          # Ensure dead code stripping is enabled for Release builds
+          if config.name == 'Release'
+            config.build_settings['DEAD_CODE_STRIPPING'] = 'YES'
+            config.build_settings['STRIP_INSTALLED_PRODUCT'] = 'YES'
+          end
+          # Ensure bitcode is disabled (required for App Store)
+          config.build_settings['ENABLE_BITCODE'] = 'NO'
+        end
+      end
+    end
+    
+    # Remove unused Agora extension frameworks from the project
+    installer.pods_project.frameworks_group.children.each do |framework|
+      framework_name = framework.path
+      # Remove extension frameworks if they exist
+      if framework_name.include?('AgoraRtcEngine_iOS') && 
+         !framework_name.include?('RtcBasic') &&
+         (framework_name.include?('AudioBeauty') ||
+          framework_name.include?('ClearVision') ||
+          framework_name.include?('ContentInspect') ||
+          framework_name.include?('FaceCapture') ||
+          framework_name.include?('LipSync') ||
+          framework_name.include?('SpatialAudio') ||
+          framework_name.include?('VideoAv1') ||
+          framework_name.include?('VirtualBackground'))
+        framework.remove_from_project
+      end
+    end
+  end
+end

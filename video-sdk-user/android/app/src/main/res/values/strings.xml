@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Vedic Meet</string>
+    <string name="facebook_app_id">935265268477415</string>
+    <string name="fb_login_protocol_scheme">fb935265268477415</string>
+    <string name="facebook_client_token">ca40b5430b62b9c0ec42d52c62e84184</string>
+    <string name="consultation_short_label">Consultation</string>
+    <string name="consultation_long_label">Book a Consultation</string>
+    <string name="support_short_label">Support</string>
+    <string name="support_long_label">Second chance ?</string>
+</resources>

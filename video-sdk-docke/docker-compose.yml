@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+      # RTC port range for WebRTC connections
+      - "50000-50100:50000-50100/udp"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml
+    environment:
+      LIVEKIT_KEYS: "4e907b45c802a3f6d1962095703e5f7d: cac88733d2b6aff45eb51ffd2453f510242cc0663ef1faa26f2b6985d2b20881"
+      LIVEKIT_PORT: "7880"
+      LIVEKIT_REDIS_ADDRESS: "redis:6379"
+      # Set this to your EC2 instance's public IP address or subdomain/domain
+      # Examples: 
+      #   - LIVEKIT_DOMAIN: "54.123.45.67" (for IP)
+      #   - LIVEKIT_DOMAIN: "livekit.example.com" (for subdomain)
+      LIVEKIT_DOMAIN: "${LIVEKIT_DOMAIN:-${EC2_PUBLIC_IP:-localhost}}"
+      # Enable external IP for WebRTC
+      LIVEKIT_USE_EXTERNAL_IP: "true"
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - livekit-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - livekit-network
+
+  livekit-cli:
+    image: livekit/livekit-cli:latest
+    environment:
+      # Use domain/IP for WebSocket connection (supports both ws:// and wss://)
+      # For subdomain with SSL, use: wss://your-subdomain.com:7880
+      LIVEKIT_URL: "${LIVEKIT_URL:-ws://${LIVEKIT_DOMAIN:-${EC2_PUBLIC_IP:-localhost}}:7880}"
+      LIVEKIT_API_KEY: "4e907b45c802a3f6d1962095703e5f7d"
+      LIVEKIT_API_SECRET: "cac88733d2b6aff45eb51ffd2453f510242cc0663ef1faa26f2b6985d2b20881"
+    depends_on:
+      - livekit
+    networks:
+      - livekit-network
+
+networks:
+  livekit-network:
+    driver: bridge

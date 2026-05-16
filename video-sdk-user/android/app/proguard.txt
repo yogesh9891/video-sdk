@@ -1,0 +1,405 @@
+# ProGuard configuration for VedicMeet User App
+# This file contains ProGuard rules for React Native app with various dependencies
+
+# ===========================================
+# REACT NATIVE CORE RULES
+# ===========================================
+
+# Keep React Native core classes
+-keep class com.facebook.react.** { *; }
+-keep class com.facebook.hermes.** { *; }
+-keep class com.facebook.jni.** { *; }
+
+# Keep React Native bridge
+-keep class com.facebook.react.bridge.** { *; }
+-keep class com.facebook.react.uimanager.** { *; }
+-keep class com.facebook.react.views.** { *; }
+-keep class com.facebook.react.modules.** { *; }
+
+# Keep JavaScript interface methods
+-keepclassmembers class * {
+    @com.facebook.react.bridge.ReactMethod *;
+}
+
+# Keep native methods
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# Keep React Native dev support
+-keep class com.facebook.react.devsupport.** { *; }
+
+# ===========================================
+# FIREBASE RULES
+# ===========================================
+
+# Keep Firebase classes
+-keep class com.google.firebase.** { *; }
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+
+# Firebase Analytics
+-keep class com.google.firebase.analytics.** { *; }
+-keep class com.google.android.gms.analytics.** { *; }
+
+# Firebase Messaging
+-keep class com.google.firebase.messaging.** { *; }
+-keep class com.google.firebase.iid.** { *; }
+
+# Firebase Dynamic Links
+-keep class com.google.firebase.dynamiclinks.** { *; }
+
+# ===========================================
+# AGORA RULES
+# ===========================================
+
+# Keep Agora classes
+-keep class io.agora.** { *; }
+-dontwarn io.agora.**
+
+# ===========================================
+# RAZORPAY RULES
+# ===========================================
+
+# Keep Razorpay classes
+-keep class com.razorpay.** { *; }
+-dontwarn com.razorpay.**
+
+# ===========================================
+# FACEBOOK SDK RULES
+# ===========================================
+
+# Keep Facebook SDK classes
+-keep class com.facebook.** { *; }
+-dontwarn com.facebook.**
+
+# ===========================================
+# GOOGLE SIGN-IN RULES
+# ===========================================
+
+# Keep Google Sign-In classes
+-keep class com.google.android.gms.auth.** { *; }
+-keep class com.google.android.gms.common.** { *; }
+-dontwarn com.google.android.gms.**
+
+# ===========================================
+# REACT NATIVE LIBRARIES
+# ===========================================
+
+# React Native Reanimated
+-keep class com.swmansion.reanimated.** { *; }
+-dontwarn com.swmansion.reanimated.**
+
+# React Native Gesture Handler
+-keep class com.swmansion.gesturehandler.** { *; }
+-dontwarn com.swmansion.gesturehandler.**
+
+# React Native Screens
+-keep class com.swmansion.rnscreens.** { *; }
+-dontwarn com.swmansion.rnscreens.**
+
+# React Native SVG
+-keep class com.horcrux.svg.** { *; }
+-dontwarn com.horcrux.svg.**
+
+# React Native Fast Image
+-keep class com.dylanvann.fastimage.** { *; }
+-dontwarn com.dylanvann.fastimage.**
+
+# React Native Linear Gradient
+-keep class com.BV.LinearGradient.** { *; }
+-dontwarn com.BV.LinearGradient.**
+
+# React Native WebView
+-keep class com.reactnativecommunity.webview.** { *; }
+-dontwarn com.reactnativecommunity.webview.**
+
+# React Native Video
+-keep class com.brentvatne.react.** { *; }
+-dontwarn com.brentvatne.react.**
+
+# React Native Sound
+-keep class com.zmxv.RNSound.** { *; }
+-dontwarn com.zmxv.RNSound.**
+
+# React Native TTS
+-keep class com.tts.** { *; }
+-dontwarn com.tts.**
+
+# React Native Track Player
+-keep class com.doublesymmetry.trackplayer.** { *; }
+-dontwarn com.doublesymmetry.trackplayer.**
+
+# React Native CallKeep
+-keep class com.wazo.callkeep.** { *; }
+-dontwarn com.wazo.callkeep.**
+
+# React Native VoIP Push Notification
+-keep class com.hoxfon.react.RNTwilioVoice.** { *; }
+-dontwarn com.hoxfon.react.RNTwilioVoice.**
+
+# React Native WebRTC
+-keep class org.webrtc.** { *; }
+-dontwarn org.webrtc.**
+
+# React Native Permissions
+-keep class com.zoontek.rnpermissions.** { *; }
+-dontwarn com.zoontek.rnpermissions.**
+
+# React Native Image Picker
+-keep class com.imagepicker.** { *; }
+-dontwarn com.imagepicker.**
+
+# React Native Document Picker
+-keep class com.reactnativedocumentpicker.** { *; }
+-dontwarn com.reactnativedocumentpicker.**
+
+# React Native Share
+-keep class cl.json.** { *; }
+-dontwarn cl.json.**
+
+# React Native FS
+-keep class com.rnfs.** { *; }
+-dontwarn com.rnfs.**
+
+# React Native Blob Util
+-keep class com.reactnativeblobutil.** { *; }
+-dontwarn com.reactnativeblobutil.**
+
+# React Native Background Timer
+-keep class com.pilloxa.backgroundaction.** { *; }
+-dontwarn com.pilloxa.backgroundaction.**
+
+# React Native Audio Recorder Player
+-keep class com.dooboolab.** { *; }
+-dontwarn com.dooboolab.**
+
+# React Native Haptic Feedback
+-keep class com.mkuczera.** { *; }
+-dontwarn com.mkuczera.**
+
+# React Native Contacts
+-keep class com.rt2zz.reactnativecontacts.** { *; }
+-dontwarn com.rt2zz.reactnativecontacts.**
+
+# React Native Device Info
+-keep class com.learnium.RNDeviceInfo.** { *; }
+-dontwarn com.learnium.RNDeviceInfo.**
+
+# React Native Date Picker
+-keep class com.henninghall.** { *; }
+-dontwarn com.henninghall.**
+
+# React Native Compass Heading
+-keep class com.reactnativecompass.** { *; }
+-dontwarn com.reactnativecompass.**
+
+# React Native PDF
+-keep class org.shockwave.** { *; }
+-dontwarn org.shockwave.**
+
+# React Native YouTube iFrame
+-keep class com.pierfrancescosoffritti.androidyoutubeplayer.** { *; }
+-dontwarn com.pierfrancescosoffritti.androidyoutubeplayer.**
+
+# React Native Toast Message
+-keep class com.tomgibara.** { *; }
+-dontwarn com.tomgibara.**
+
+# React Native Simple Toast
+-keep class com.remobile.toast.** { *; }
+-dontwarn com.remobile.toast.**
+
+# React Native Sliders
+-keep class com.reactnativecommunity.slider.** { *; }
+-dontwarn com.reactnativecommunity.slider.**
+
+# React Native Star Rating Widget
+-keep class com.oblador.rating.** { *; }
+-dontwarn com.oblador.rating.**
+
+# React Native Switch Toggle
+-keep class com.reactnativecommunity.** { *; }
+-dontwarn com.reactnativecommunity.**
+
+# React Native View More Text
+-keep class com.tkporter.sendsms.** { *; }
+-dontwarn com.tkporter.sendsms.**
+
+# React Native Controlled Mentions
+-keep class com.dabkick.sdk.** { *; }
+-dontwarn com.dabkick.sdk.**
+
+# React Native Element Dropdown
+-keep class com.haskkor.** { *; }
+-dontwarn com.haskkor.**
+
+# React Native OTP Inputs
+-keep class com.farah.** { *; }
+-dontwarn com.farah.**
+
+# React Native Pager View
+-keep class com.reactnativepagerview.** { *; }
+-dontwarn com.reactnativepagerview.**
+
+# React Native Raw Bottom Sheet
+-keep class com.raw.** { *; }
+-dontwarn com.raw.**
+
+# React Native Render HTML
+-keep class com.marchinram.** { *; }
+-dontwarn com.marchinram.**
+
+# React Native Responsive Dimensions
+-keep class com.reactnativeresponsivedimensions.** { *; }
+-dontwarn com.reactnativeresponsivedimensions.**
+
+# React Native Restart
+-keep class com.reactnativerestart.** { *; }
+-dontwarn com.reactnativerestart.**
+
+# React Native Safe Area Context
+-keep class com.th3rdwave.safeareacontext.** { *; }
+-dontwarn com.th3rdwave.safeareacontext.**
+
+# React Native Keyboard Aware Scroll View
+-keep class com.oblador.keychain.** { *; }
+-dontwarn com.oblador.keychain.**
+
+# React Native Hyperlink
+-keep class com.oblongmana.** { *; }
+-dontwarn com.oblongmana.**
+
+# React Native Google Places Autocomplete
+-keep class com.arttitude.** { *; }
+-dontwarn com.arttitude.**
+
+# React Native Country Picker
+-keep class com.github.xclyfe.** { *; }
+-dontwarn com.github.xclyfe.**
+
+# React Native Background Timer
+-keep class com.ocetnik.timer.** { *; }
+-dontwarn com.ocetnik.timer.**
+
+# ===========================================
+# KOTLIN RULES
+# ===========================================
+
+# Keep Kotlin metadata
+-keep class kotlin.** { *; }
+-keep class kotlin.Metadata { *; }
+-dontwarn kotlin.**
+
+# Keep Kotlin coroutines
+-keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
+-keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
+
+# ===========================================
+# GENERAL RULES
+# ===========================================
+
+# Keep custom app classes
+-keep class com.vedicmeet.user.** { *; }
+
+# Keep Parcelable classes
+-keep class * implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
+
+# Keep Serializable classes
+-keepclassmembers class * implements java.io.Serializable {
+    static final long serialVersionUID;
+    private static final java.io.ObjectStreamField[] serialPersistentFields;
+    private void writeObject(java.io.ObjectOutputStream);
+    private void readObject(java.io.ObjectInputStream);
+    java.lang.Object writeReplace();
+    java.lang.Object readResolve();
+}
+
+# Keep enum classes
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+# Keep R classes
+-keep class **.R$* {
+    public static <fields>;
+}
+
+# Keep native methods
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# Keep JavaScript interface methods
+-keepclassmembers class * {
+    @com.facebook.react.bridge.ReactMethod *;
+}
+
+# ===========================================
+# WARNING SUPPRESSIONS
+# ===========================================
+
+# Suppress warnings for missing classes
+-dontwarn com.google.devtools.build.android.desugar.runtime.ThrowableExtension
+-dontwarn proguard.annotation.Keep
+-dontwarn proguard.annotation.KeepClassMembers
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+
+# ===========================================
+# OPTIMIZATION RULES
+# ===========================================
+
+# Remove unused code
+-assumenosideeffects class android.util.Log {
+    public static *** d(...);
+    public static *** v(...);
+}
+
+# Optimize string operations
+-optimizations !code/simplification/arithmetic,!code/simplification/cast,!field/*,!class/merging/*
+-optimizationpasses 5
+-allowaccessmodification
+
+# ===========================================
+# KEEP RULES FOR SPECIFIC FUNCTIONALITY
+# ===========================================
+
+# Keep classes that might be used by reflection
+-keepattributes *Annotation*
+-keepattributes SourceFile,LineNumberTable
+-keepattributes Signature
+-keepattributes Exceptions
+
+# Keep classes used in AndroidManifest.xml
+-keep public class * extends android.app.Activity
+-keep public class * extends android.app.Application
+-keep public class * extends android.app.Service
+-keep public class * extends android.content.BroadcastReceiver
+-keep public class * extends android.content.ContentProvider
+-keep public class * extends android.preference.Preference
+-keep public class * extends android.view.View
+-keep public class * extends android.app.Fragment
+
+# Keep native methods
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# Keep JavaScript interface methods
+-keepclassmembers class * {
+    @com.facebook.react.bridge.ReactMethod *;
+}
+
+# Keep React Native bridge
+-keep class com.facebook.react.bridge.** { *; }
+-keep class com.facebook.react.uimanager.** { *; }
+-keep class com.facebook.react.views.** { *; }
+
+# Keep custom components
+-keep class com.vedicmeet.user.** { *; } 

@@ -1,0 +1,22 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut
+      android:shortcutId="consultation"
+      android:enabled="true"
+      android:icon="@drawable/ic_consultation"
+      android:shortcutShortLabel="@string/consultation_short_label"
+      android:shortcutLongLabel="@string/consultation_long_label">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:data="vedicmeet://consultation"/>
+  </shortcut>
+  <shortcut
+      android:shortcutId="support"
+      android:enabled="true"
+      android:icon="@drawable/ic_support"
+      android:shortcutShortLabel="@string/support_short_label"
+      android:shortcutLongLabel="@string/support_long_label">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:data="vedicmeet://support"/>
+  </shortcut>
+</shortcuts>

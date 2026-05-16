@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Consultant</string>
+    <string name="action_answer">Answer</string>
+    <string name="action_decline">Decline</string>
+</resources>

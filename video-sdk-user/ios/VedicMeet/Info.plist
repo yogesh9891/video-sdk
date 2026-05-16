@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Vedic Meet</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb935265268477415</string>
+				<string>com.googleusercontent.apps.929486038501-6ord4q2uvfcefjl8i54e24se81vdoa2n</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.vedicmeet.userApp</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>FacebookAppID</key>
+	<string>935265268477415</string>
+	<key>FacebookClientToken</key>
+	<string>ca40b5430b62b9c0ec42d52c62e84184</string>
+	<key>FacebookDisplayName</key>
+	<string>Vedic App</string>
+	<key>GIDClientID</key>
+	<string>929486038501-6ord4q2uvfcefjl8i54e24se81vdoa2n.apps.googleusercontent.com</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>We use your camera to help you share photos and join secure video consultations with your astrologers during scheduled sessions.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+    <string>This app needs access to local network for video calls and real-time communication</string>
+	<key>NSContactsUsageDescription</key>
+	<string>We use your contacts only to help you connect with friends and family on Vedic Meet. Your contacts will be securely uploaded to our servers and will only be used to suggest connections, allowing you to share guidance reports and support each other easily.  We do not share your contacts with third parties.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Enable location access to receive personalized services and recommendations based on your region. You can manage this anytime in your settings.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>To enable voice search, consultations (audio/video), and voice messaging, Vedic Meet needs access to your microphone.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow gallery access to share images and videos during consultations.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Allow Speech Recognition to search the services, consultation history and names</string>
+	<key>NSUserNotificationUsageDescription</key>
+	<string>Stay informed with timely updates and gentle reminders for your consultations — only if you’d like to.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>SF-Pro-Display-Bold.ttf</string>
+		<string>SF-Pro-Display-Regular.ttf</string>
+		<string>SF-Pro-Display-Semibold.ttf</string>
+		<string>AntDesign.ttf</string>
+		<string>EvilIcons.ttf</string>
+		<string>FontAwesome.ttf</string>
+		<string>FontAwesome5_Regular.ttf</string>
+		<string>FontAwesome6_regular.ttf</string>
+		<string>Ionicons.ttf</string>
+		<string>MaterialCommunityIcons.ttf</string>
+		<string>MaterialIcons.ttf</string>
+		<string>SimpleLineIcons</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>fetch</string>
+		<string>remote-notification</string>
+		<string>voip</string>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>armv7</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIApplicationShortcutItems</key>
+<array>
+
+ <dict>
+    <key>UIApplicationShortcutItemType</key><string>Uninstall the app</string>
+    <key>UIApplicationShortcutItemIconType</key><string>UIApplicationShortcutIconTypePlay</string>
+    <key>UIApplicationShortcutItemTitle</key><string>🥹 Don't remove the app</string>
+	<key>UIApplicationShortcutItemSubtitle</key><string>Give us a second chance</string>
+    <key>UIApplicationShortcutItemUserInfo</key>
+    <dict>
+      <key>deeplink</key><string>vedicmeet://home</string>
+    </dict>
+  </dict>
+  <dict>
+    <key>UIApplicationShortcutItemType</key><string>Bugs or any issue</string>
+    <key>UIApplicationShortcutItemIconType</key><string>UIApplicationShortcutIconTypePlay</string>
+    <key>UIApplicationShortcutItemTitle</key><string>⚠️ Bugs or any issue</string>
+	<key>UIApplicationShortcutItemSubtitle</key><string>Let us know here</string>
+    <key>UIApplicationShortcutItemUserInfo</key>
+    <dict>
+      <key>deeplink</key><string>vedimeet://support</string>
+    </dict>
+  </dict>
+ 
+</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	
+	<!-- CleverTap Configuration -->
+	<key>CLEVERTAP_ACCOUNT_ID</key>
+	<string>W65-W9W-557Z</string>
+	<key>CLEVERTAP_TOKEN</key>
+	<string>0c0-560</string>
+
+<key>LSApplicationQueriesSchemes</key> 
+<array> 
+   <string>ppemerchantsdkv1</string>  
+   <string>ppemerchantsdkv2</string> 
+   <string>ppemerchantsdkv3</string>
+   <string>paytmmp</string>
+   <string>gpay</string> 
+</array>
+
+</dict>
+</plist>

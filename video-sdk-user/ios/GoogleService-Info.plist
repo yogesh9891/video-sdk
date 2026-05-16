@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>929486038501-e6295ldhqt6ekjo1l6039r9un5t32jce.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.929486038501-e6295ldhqt6ekjo1l6039r9un5t32jce</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>929486038501-4opkgk64bgfm5t3upcudnsmr8f8qtlqe.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCA07QBPixbnZci2_ruZQVWPwJCTemx9Uo</string>
+	<key>GCM_SENDER_ID</key>
+	<string>929486038501</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.vedicmeet.problemSolvingApp</string>
+	<key>PROJECT_ID</key>
+	<string>vedicmeetuser</string>
+	<key>STORAGE_BUCKET</key>
+	<string>vedicmeetuser.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:929486038501:ios:d0ddaccbf22a8754677b0c</string>
+</dict>
+</plist>

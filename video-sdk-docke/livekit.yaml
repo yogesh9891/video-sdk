@@ -1,0 +1,36 @@
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: true
+  # Set this to your EC2 instance's public IP address
+  # This will be overridden by environment variable if set
+  stun_servers:
+    - stun:stun.l.google.com:19302
+
+redis:
+  address: redis:6379
+
+keys:
+  4e907b45c802a3f6d1962095703e5f7d: cac88733d2b6aff45eb51ffd2453f510242cc0663ef1faa26f2b6985d2b20881
+
+logging:
+  level: info
+  json: false
+
+room:
+  auto_create: true
+  empty_timeout: 10m
+  max_participants: 20
+  max_metadata_size: 1024
+
+tls:
+  cert_file: ""
+  key_file: ""
+
+# Set this to your EC2 instance's public IP address or subdomain/domain
+# Examples:
+#   - domain: "54.123.45.67" (for IP address)
+#   - domain: "livekit.example.com" (for subdomain - recommended for production)
+domain: localhost
